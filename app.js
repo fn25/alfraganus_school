@@ -1,40 +1,40 @@
-// App functionality
+
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize the app
+  
     showSection('today');
     
-    // Add smooth scroll behavior
+    
     document.documentElement.style.scrollBehavior = 'smooth';
 });
 
-// Navigation functionality
+
 function showSection(sectionName) {
-    // Hide all sections
+  
     const sections = document.querySelectorAll('.today-section, .tasks-section, .chat-section, .leaderboard-section, .shop-section');
     sections.forEach(section => {
         section.classList.remove('active');
         section.style.display = 'none';
     });
     
-    // Show selected section
+    
     const selectedSection = document.querySelector(`.${sectionName}-section`);
     if (selectedSection) {
         selectedSection.style.display = 'block';
         selectedSection.classList.add('active');
     }
     
-    // Update navigation active state
+   
     const navItems = document.querySelectorAll('.nav-item');
     navItems.forEach(item => item.classList.remove('active'));
     
-    // Find and activate the corresponding nav item
+    
     const activeNavItem = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
     if (activeNavItem) {
         activeNavItem.classList.add('active');
     }
 }
 
-// Task detail modal functionality
+
 function openTaskDetail(taskType) {
     const modal = document.getElementById('taskModal');
     const modalContent = document.getElementById('modalContent');
@@ -180,7 +180,7 @@ function openTaskDetail(taskType) {
 
 function continueTask(taskType) {
     closeModal();
-    // Simulate task progress update
+    
     setTimeout(() => {
         alert(`✅ ${taskType.charAt(0).toUpperCase() + taskType.slice(1)} task continued! Keep up the great work! 🎉`);
         updateTaskProgress(taskType);
@@ -188,11 +188,11 @@ function continueTask(taskType) {
 }
 
 function updateTaskProgress(taskType) {
-    // Simulate progress update in the UI
+   
     const progressBars = document.querySelectorAll('.progress-fill');
     const progressTexts = document.querySelectorAll('.progress-percentage');
     
-    // Add some visual feedback
+    
     document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
     setTimeout(() => {
         document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
@@ -204,13 +204,13 @@ function closeModal() {
     modal.style.display = 'none';
 }
 
-// Chat functionality
+
 function openChat(chatType) {
     const chatModal = document.getElementById('chatModal');
     const chatTitle = document.getElementById('chatTitle');
     const chatMessages = document.getElementById('chatMessages');
     
-    // Set chat title and initial messages based on chat type
+    
     let title = '';
     let initialMessages = [];
     
@@ -249,7 +249,7 @@ function openChat(chatType) {
     
     chatTitle.textContent = title;
     
-    // Clear and populate chat messages
+    
     chatMessages.innerHTML = '';
     initialMessages.forEach(message => {
         addMessage(message.text, message.type);
@@ -257,10 +257,10 @@ function openChat(chatType) {
     
     chatModal.style.display = 'block';
     
-    // Focus on input
+  
     document.getElementById('messageInput').focus();
     
-    // Add click outside to close
+  
     chatModal.onclick = function(event) {
         if (event.target === chatModal) {
             closeChatModal();
@@ -278,11 +278,11 @@ function sendMessage() {
     const message = messageInput.value.trim();
     
     if (message) {
-        // Add user message
+        
         addMessage(message, 'user');
         messageInput.value = '';
         
-        // Simulate AI response after a short delay
+        
         setTimeout(() => {
             const responses = [
                 "That's a great question! Let me help you with that.",
@@ -299,7 +299,7 @@ function sendMessage() {
             addMessage(randomResponse, 'other');
         }, 1500);
         
-        // Show typing indicator
+        
         showTypingIndicator();
     }
 }
@@ -311,7 +311,7 @@ function addMessage(text, type) {
     messageDiv.textContent = text;
     chatMessages.appendChild(messageDiv);
     
-    // Scroll to bottom
+ 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
@@ -322,10 +322,10 @@ function showTypingIndicator() {
     typingDiv.innerHTML = '<div class="loading"></div> Typing...';
     chatMessages.appendChild(typingDiv);
     
-    // Scroll to bottom
+   
     chatMessages.scrollTop = chatMessages.scrollHeight;
     
-    // Remove typing indicator when response comes
+    
     setTimeout(() => {
         if (typingDiv.parentNode) {
             typingDiv.remove();
@@ -333,7 +333,7 @@ function showTypingIndicator() {
     }, 1400);
 }
 
-// Shop functionality
+
 function purchaseItem(itemType) {
     const items = {
         'tshirt': { name: 'Alfraganus T-shirt', points: 500 },
@@ -346,20 +346,19 @@ function purchaseItem(itemType) {
     if (item) {
         const confirm = window.confirm(`Purchase ${item.name} for ${item.points} points?`);
         if (confirm) {
-            // Simulate purchase
+         
             alert(`🎉 Congratulations! You've purchased ${item.name}! \n\nYour item will be delivered to your registered address within 3-5 business days. \n\nThank you for being an amazing student! 💝`);
         }
     }
 }
 
-// Handle Enter key in chat input
 document.addEventListener('keypress', function(event) {
     if (event.key === 'Enter' && event.target.id === 'messageInput') {
         sendMessage();
     }
 });
 
-// Handle message input focus
+
 document.getElementById('messageInput').addEventListener('focus', function() {
     this.style.borderColor = '#ff6b35';
 });
@@ -368,13 +367,12 @@ document.getElementById('messageInput').addEventListener('blur', function() {
     this.style.borderColor = '#ddd';
 });
 
-// Add some interactive feedback
 document.addEventListener('click', function(event) {
-    // Add ripple effect to buttons
+    
     if (event.target.tagName === 'BUTTON' || event.target.closest('.task-item') || event.target.closest('.chat-item')) {
         const element = event.target.tagName === 'BUTTON' ? event.target : event.target.closest('.task-item, .chat-item');
         
-        // Create ripple effect
+        
         const ripple = document.createElement('span');
         ripple.style.position = 'absolute';
         ripple.style.borderRadius = '50%';
@@ -397,7 +395,7 @@ document.addEventListener('click', function(event) {
     }
 });
 
-// Add CSS for ripple animation
+
 const style = document.createElement('style');
 style.textContent = `
     @keyframes ripple {
@@ -409,16 +407,16 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// Simulate real-time updates
+
 setInterval(() => {
-    // Update progress circle randomly
+    
     const progressText = document.querySelector('.progress-text');
     if (progressText && Math.random() > 0.95) {
         const currentProgress = parseInt(progressText.textContent);
         const newProgress = Math.min(100, currentProgress + 1);
         progressText.textContent = newProgress + '%';
         
-        // Update the visual circle
+        
         const circleProgress = document.querySelector('.circle-progress');
         if (circleProgress) {
             const degree = (newProgress / 100) * 360;
@@ -427,7 +425,7 @@ setInterval(() => {
     }
 }, 5000);
 
-// Welcome message
+
 setTimeout(() => {
     if (window.location.hash === '' || window.location.hash === '#') {
         console.log('🎉 Welcome to Alfraganus Learning App! Your English learning journey starts here!');

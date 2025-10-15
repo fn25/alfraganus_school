@@ -152,7 +152,7 @@ body {
     color: #666;
 }
 
-/* Today Stats */
+
 .today-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -176,7 +176,7 @@ body {
     opacity: 0.8;
 }
 
-/* Tasks Section */
+
 .tasks-section {
     padding: 30px 20px;
     background: white;
@@ -270,7 +270,7 @@ body {
     transition: width 0.3s;
 }
 
-/* Chat Section */
+
 .chat-section {
     padding: 30px 20px;
     background: #f8f9fa;
@@ -673,7 +673,7 @@ body {
     margin-right: auto;
 }
 
-/* Responsive Design */
+
 @media (max-width: 414px) {
     .app-container {
         width: 100%;
@@ -686,7 +686,7 @@ body {
     }
 }
 
-/* Hide sections by default */
+
 .tasks-section,
 .chat-section,
 .leaderboard-section,
@@ -702,7 +702,7 @@ body {
     display: block;
 }
 
-/* Animations */
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -721,7 +721,7 @@ body {
     animation: fadeInUp 0.6s ease-out;
 }
 
-/* Loading Animation */
+
 .loading {
     display: inline-block;
     width: 20px;
