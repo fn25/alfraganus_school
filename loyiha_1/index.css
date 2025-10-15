@@ -52,6 +52,21 @@
         color: #2c5aa0;
     }
 
+    .app-btn {
+        background: linear-gradient(45deg, #ff6b35, #ff8500) !important;
+        color: white !important;
+        padding: 0.5rem 1rem !important;
+        border-radius: 20px !important;
+        font-weight: 600 !important;
+        transition: all 0.3s !important;
+    }
+
+    .app-btn:hover {
+        background: linear-gradient(45deg, #e55a2b, #e6750a) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4) !important;
+    }
+
     .hero {
         height: 80vh;
         background: linear-gradient(rgba(44, 90, 160, 0.8), rgba(44, 90, 160, 0.9)), url('img/hero-bg.jpg');

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfraganus Learning App</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with back button -->
+        <header class="app-header">
+            <button class="back-btn" onclick="window.history.back()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Alfraganus</h1>
+            <div class="profile-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <!-- Main App Content -->
+        <main class="app-main">
+            <!-- Today Section -->
+            <section class="today-section">
+                <div class="today-header">
+                    <h2>Today</h2>
+                    <div class="weather-widget">
+                        <span class="weather-icon">☀️</span>
+                        <span class="temp">25°</span>
+                    </div>
+                </div>
+                
+                <div class="progress-circle">
+                    <div class="circle-progress" data-progress="75">
+                        <div class="circle-inner">
+                            <span class="progress-text">75%</span>
+                            <span class="progress-label">Daily Goal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="today-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">Lessons</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Vocabulary</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">23</span>
+                        <span class="stat-label">Grammar</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">45</span>
+                        <span class="stat-label">Minutes</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Tasks -->
+            <section class="tasks-section">
+                <h3>Today's Tasks</h3>
+                <div class="task-list">
+                    <div class="task-item" onclick="openTaskDetail('homework')">
+                        <div class="task-icon homework">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="task-info">
+                            <h4>Homework</h4>
+                            <p>English Lesson 4</p>
+                        </div>
+                        <div class="task-progress">
+                            <span class="progress-percentage">40%</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-item" onclick="openTaskDetail('grammar')">
+                        <div class="task-icon grammar">
+                            <i class="fas fa-spell-check"></i>
+                        </div>
+                        <div class="task-info">
+                            <h4>Grammar</h4>
+                            <p>Present Perfect Tense</p>
+                        </div>
+                        <div class="task-progress">
+                            <span class="progress-percentage">80%</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-item" onclick="openTaskDetail('vocabulary')">
+                        <div class="task-icon vocabulary">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="task-info">
+                            <h4>Vocabulary</h4>
+                            <p>Learn 10 new words</p>
+                        </div>
+                        <div class="task-progress">
+                            <span class="progress-percentage">60%</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-item" onclick="openTaskDetail('extra')">
+                        <div class="task-icon extra">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="task-info">
+                            <h4>Extra Tasks</h4>
+                            <p>Practice listening</p>
+                        </div>
+                        <div class="task-progress">
+                            <span class="progress-percentage">20%</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section class="chat-section">
+                <h3>Chat</h3>
+                <div class="chat-list">
+                    <div class="chat-item" onclick="openChat('teacher')">
+                        <div class="chat-avatar teacher">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="chat-info">
+                            <h4>Support Teacher</h4>
+                            <p>How can I help you today?</p>
+                        </div>
+                        <div class="chat-time">8:45 AM</div>
+                    </div>
+
+                    <div class="chat-item" onclick="openChat('friend')">
+                        <div class="chat-avatar friend">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="chat-info">
+                            <h4>AI Friend</h4>
+                            <p>Let's practice English!</p>
+                        </div>
+                        <div class="chat-time">Yesterday</div>
+                    </div>
+
+                    <div class="chat-item" onclick="openChat('assistant')">
+                        <div class="chat-avatar assistant">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="chat-info">
+                            <h4>AI Assistant</h4>
+                            <p>Ask me anything about English</p>
+                        </div>
+                        <div class="chat-time">2 days ago</div>
+                    </div>
+
+                    <div class="chat-item" onclick="openChat('cambridge')">
+                        <div class="chat-avatar cambridge">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="chat-info">
+                            <h4>Cambridge Support</h4>
+                            <p>IELTS exam preparation tips</p>
+                        </div>
+                        <div class="chat-time">3 days ago</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section class="leaderboard-section">
+                <h3>Leaderboard</h3>
+                <div class="leaderboard-list">
+                    <div class="leaderboard-item rank-1">
+                        <div class="rank-badge">1</div>
+                        <div class="student-avatar">
+                            <img src="img/student1.webp" alt="Student 1">
+                        </div>
+                        <div class="student-info">
+                            <h4>Mohammed Abdullah</h4>
+                            <p>Advanced Level</p>
+                        </div>
+                        <div class="student-score">2441 pts</div>
+                    </div>
+
+                    <div class="leaderboard-item rank-2">
+                        <div class="rank-badge">2</div>
+                        <div class="student-avatar">
+                            <img src="img/student2.png" alt="Student 2">
+                        </div>
+                        <div class="student-info">
+                            <h4>Aisha Karimova</h4>
+                            <p>Upper-Intermediate</p>
+                        </div>
+                        <div class="student-score">2205 pts</div>
+                    </div>
+
+                    <div class="leaderboard-item rank-3">
+                        <div class="rank-badge">3</div>
+                        <div class="student-avatar">
+                            <img src="img/student3.jpg" alt="Student 3">
+                        </div>
+                        <div class="student-info">
+                            <h4>Akmal Tursunov</h4>
+                            <p>Intermediate</p>
+                        </div>
+                        <div class="student-score">1890 pts</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Shop Section -->
+            <section class="shop-section">
+                <h3>Shop - Gifts & Rewards</h3>
+                <div class="shop-grid">
+                    <div class="shop-item" onclick="purchaseItem('tshirt')">
+                        <img src="img/cambridge-app.png" alt="T-shirt">
+                        <h4>Alfraganus T-shirt</h4>
+                        <p class="price">500 pts</p>
+                    </div>
+                    <div class="shop-item" onclick="purchaseItem('cap')">
+                        <img src="img/cambridge-app.png" alt="Cap">
+                        <h4>Branded Cap</h4>
+                        <p class="price">300 pts</p>
+                    </div>
+                    <div class="shop-item" onclick="purchaseItem('book')">
+                        <img src="img/cambridge-app.png" alt="Book">
+                        <h4>Cambridge Book</h4>
+                        <p class="price">800 pts</p>
+                    </div>
+                    <div class="shop-item" onclick="purchaseItem('certificate')">
+                        <img src="img/cambridge-app.png" alt="Certificate">
+                        <h4>Course Certificate</h4>
+                        <p class="price">1000 pts</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showSection('today')">
+                <i class="fas fa-calendar-day"></i>
+                <span>Today</span>
+            </button>
+            <button class="nav-item" onclick="showSection('tasks')">
+                <i class="fas fa-tasks"></i>
+                <span>Tasks</span>
+            </button>
+            <button class="nav-item" onclick="showSection('chat')">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </button>
+            <button class="nav-item" onclick="showSection('leaderboard')">
+                <i class="fas fa-trophy"></i>
+                <span>Ranking</span>
+            </button>
+            <button class="nav-item" onclick="showSection('shop')">
+                <i class="fas fa-gift"></i>
+                <span>Shop</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal for Task Details -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Chat -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content chat-modal">
+            <div class="chat-header">
+                <span class="close" onclick="closeChatModal()">&times;</span>
+                <h3 id="chatTitle">Chat</h3>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <!-- Chat messages will be dynamically inserted here -->
+            </div>
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Type a message...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
